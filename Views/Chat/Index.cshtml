@@ -1,0 +1,20 @@
+﻿@model List<HandyGo.web.Models.Message>
+
+<h2>Chat</h2>
+
+<div style="border:1px solid #ccc; padding:10px; height:300px; overflow-y:scroll;">
+    @foreach (var m in Model)
+    {
+        <p>
+            <b>@(m.SenderId == (int)ViewBag.UserId ? "You" : "Other"):</b>
+            @m.Text
+            <small>(@m.SentAt)</small>
+        </p>
+    }
+</div>
+
+<form asp-action="Send" method="post">
+    <input type="hidden" name="requestId" value="@ViewBag.RequestId" />
+    <input type="text" name="text" style="width:80%" />
+    <button type="submit">Send</button>
+</form>

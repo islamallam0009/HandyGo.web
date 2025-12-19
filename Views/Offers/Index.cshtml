@@ -1,0 +1,74 @@
+﻿@using HandyGo.web.Models
+
+<h2>Available Technicians</h2>
+
+<h3>Plumbers</h3>
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+    @foreach (User tech in ViewBag.Plumbers)
+    {
+        <div style="border:1px solid #ccc; padding:10px; width:220px;">
+            <img src="@(tech.ImagePath ?? "/images/default.png")" width="200" height="150" />
+            <h4>@tech.Name</h4>
+            <p>@tech.Skills</p>
+
+            <form asp-controller="RequestServices" asp-action="CreateDirect" method="post" style="display:inline;">
+                <input type="hidden" name="TechnicianId" value="@tech.Id" />
+                <input type="hidden" name="ServiceType" value="Plumbing" /> @* أو dynamic حسب القسم *@
+                <input type="hidden" name="Address" value="Client default address" /> @* ممكن تعمل input hidden أو تاخده من Profile *@
+                <button type="submit" class="btn btn-primary">Request Service</button>
+            </form>
+
+
+     
+        </div>
+    }
+</div>
+
+<hr />
+
+<h3>Electricians</h3>
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+    @foreach (User tech in ViewBag.Electricians)
+    {
+        <div style="border:1px solid #ccc; padding:10px; width:220px;">
+            <img src="@(tech.ImagePath ?? "/images/default.png")" width="200" height="150" />
+            <h4>@tech.Name</h4>
+            <p>@tech.Skills</p>
+            <form asp-controller="RequestServices" asp-action="CreateDirect" method="post" style="display:inline;">
+                <input type="hidden" name="TechnicianId" value="@tech.Id" />
+                <input type="hidden" name="ServiceType" value="Plumbing" /> @* أو dynamic حسب القسم *@
+                <input type="hidden" name="Address" value="Client default address" /> @* ممكن تعمل input hidden أو تاخده من Profile *@
+                <button type="submit" class="btn btn-primary">Request Service</button>
+            </form>
+
+           
+
+           
+        </div>
+    }
+</div>
+
+<hr />
+
+<h3>AC Technicians</h3>
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+    @foreach (User tech in ViewBag.AC)
+    {
+        <div style="border:1px solid #ccc; padding:10px; width:220px;">
+            <img src="@(tech.ImagePath ?? "/images/default.png")" width="200" height="150" />
+            <h4>@tech.Name</h4>
+            <p>@tech.Skills</p>
+
+            <form asp-controller="RequestServices" asp-action="CreateDirect" method="post" style="display:inline;">
+                <input type="hidden" name="TechnicianId" value="@tech.Id" />
+                <input type="hidden" name="ServiceType" value="Plumbing" /> @* أو dynamic حسب القسم *@
+                <input type="hidden" name="Address" value="Client default address" /> @* ممكن تعمل input hidden أو تاخده من Profile *@
+                <button type="submit" class="btn btn-primary">Request Service</button>
+            </form>
+
+
+           
+
+        </div>
+    }
+</div>

@@ -1,0 +1,14 @@
+﻿@model HandyGo.web.Models.User
+
+<h2>@Model.Name</h2>
+
+<img src="@(Model.ImagePath ?? "/images/default.png")"
+     width="200" />
+
+<p>Phone: @Model.Phone</p>
+
+@if (Model.Role == "Technician")
+{
+    <p>Skills: @Model.Skills</p>
+    <p>Certificates: @Model.Certificates</p>
+}

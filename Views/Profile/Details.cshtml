@@ -1,0 +1,17 @@
+﻿@model HandyGo.web.Models.User
+
+<h2>User Profile</h2>
+
+@if (!string.IsNullOrEmpty(Model.ImagePath))
+{
+    <img src="@Model.ImagePath" width="150" />
+}
+
+<p><strong>Name:</strong> @Model.Name</p>
+<p><strong>Role:</strong> @Model.Role</p>
+
+@if (Model.Role == "Technician")
+{
+    <p><strong>Category:</strong> @Model.Category</p>
+    <p><strong>Skills:</strong> @Model.Skills</p>
+}

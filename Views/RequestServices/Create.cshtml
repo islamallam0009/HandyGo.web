@@ -1,0 +1,24 @@
+﻿<h2>Request Service</h2>
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+<form method="post">
+
+    <div>
+        <label>Service Type</label>
+        <select name="ServiceType">
+            <option value="Plumber">Plumber</option>
+            <option value="Electrician">Electrician</option>
+            <option value="AC">AC</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Address</label>
+        <input type="text" name="Address" />
+    </div>
+
+    <button type="submit">Find Technician</button>
+</form>

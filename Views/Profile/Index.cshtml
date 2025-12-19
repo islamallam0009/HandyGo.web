@@ -1,0 +1,47 @@
+﻿@model HandyGo.web.Models.User
+
+<h2>My Profile</h2>
+
+@if (!string.IsNullOrEmpty(Model.ImagePath))
+{
+    <img src="@Model.ImagePath" width="150" />
+}
+
+<p><strong>Name:</strong> @Model.Name</p>
+<p><strong>Email:</strong> @Model.Email</p>
+<p><strong>Phone:</strong> @Model.Phone</p>
+<p><strong>Role:</strong> @Model.Role</p>
+
+@if (Model.Role == "Technician")
+{
+    <p><strong>Category:</strong> @Model.Category</p>
+    <p><strong>Skills:</strong> @Model.Skills</p>
+    <p><strong>Certificates:</strong> @Model.Certificates</p>
+}
+<hr />
+<h3>Recent Activity</h3>
+<p>No requests yet.</p>
+
+
+<h3>My Requests</h3>
+
+@foreach (var r in ViewBag.Requests)
+{
+    <p>
+        Service: @r.ServiceType <br />
+        Address: @r.Address <br />
+        Status: @r.Status
+    </p>
+    <hr />
+    <p>Status: <b>@r.Status</b></p>
+    @if (r.Status == "Accepted")
+    {
+        <a href="/Chat/Index?requestId=@r.Id">Open Chat</a>
+    }
+
+}
+
+
+
+
+<a asp-action="Edit">Edit Profile</a>

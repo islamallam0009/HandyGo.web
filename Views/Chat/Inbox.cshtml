@@ -1,0 +1,13 @@
+﻿@model List<HandyGo.web.ViewModels.ChatInboxVM>
+
+<h2>Messages</h2>
+
+@foreach (var c in Model)
+{
+    <div style="border-bottom:1px solid #ccc; padding:10px;">
+        <b>@c.OtherUserName</b><br />
+        <small>@c.LastMessage</small><br />
+        <small>Status: @c.Status</small><br />
+        <a href="/Chat/Index?requestId=@c.RequestId">Open Chat</a>
+    </div>
+}

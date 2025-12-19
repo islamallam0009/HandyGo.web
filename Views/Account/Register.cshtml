@@ -1,0 +1,64 @@
+﻿@model HandyGo.web.ViewModels.RegisterViewModel
+
+<h2>Register</h2>
+
+<form asp-action="Register" method="post">
+
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div>
+        <label>Phone</label>
+        <input asp-for="Phone" />
+        <span asp-validation-for="Phone"></span>
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password"></span>
+    </div>
+
+    <div>
+        <label>Role</label>
+        <select asp-for="Role" id="roleSelect">
+            <option value="">-- Select Role --</option>
+            <option value="Client">Client</option>
+            <option value="Technician">Technician</option>
+        </select>
+        <span asp-validation-for="Role"></span>
+    </div>
+
+    <div id="categoryDiv" style="display:none;">
+        <label>Category</label>
+        <select asp-for="Category">
+            <option value="">-- Select Category --</option>
+            <option value="Plumber">Plumber</option>
+            <option value="Electrician">Electrician</option>
+            <option value="AC">AC</option>
+        </select>
+    </div>
+
+    <button type="submit">Register</button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.getElementById("roleSelect").addEventListener("change", function () {
+            document.getElementById("categoryDiv").style.display =
+                this.value === "Technician" ? "block" : "none";
+        });
+    </script>
+}

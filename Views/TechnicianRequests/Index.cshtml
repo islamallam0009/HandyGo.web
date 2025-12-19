@@ -1,0 +1,25 @@
+﻿@model List<HandyGo.web.Models.Request>
+
+<h2>Incoming Requests</h2>
+
+@foreach (var r in Model)
+{
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+        <p>
+            Service: @r.ServiceType <br />
+            Address: @r.Address
+        </p>
+
+        <form asp-action="Accept" method="post">
+            <input type="hidden" name="id" value="@r.Id" />
+            <button type="submit">Accept</button>
+            <a href="/Chat/Index?requestId=@r.Id">Open Chat</a>
+
+        </form>
+
+        <form asp-action="Reject" method="post">
+            <input type="hidden" name="id" value="@r.Id" />
+            <button type="submit">Reject</button>
+        </form>
+    </div>
+}
